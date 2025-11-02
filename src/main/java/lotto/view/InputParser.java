@@ -8,6 +8,7 @@ import lotto.domain.Money;
 import lotto.error.ErrorMessage;
 
 public class InputParser {
+
     public Money parseMoney(String input) {
         int amount = parseInteger(input);
         return new Money(amount);
@@ -26,6 +27,19 @@ public class InputParser {
     }
 
     private int parseInteger(String input) {
+        String validatedInput = validateNotEmpty(input);
+        return convertToInt(validatedInput);
+    }
+
+    private String validateNotEmpty(String input) {
+        String trimmed = input.trim();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_INPUT_NOT_NUMBER.message());
+        }
+        return trimmed;
+    }
+
+    private int convertToInt(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {

@@ -2,7 +2,9 @@ package lotto.view;
 
 import java.util.List;
 import lotto.common.InputHandler;
+import lotto.common.LottoConstants;
 import lotto.domain.Money;
+import lotto.error.ErrorMessage;
 
 public class InputProcessor {
     private final InputView inputView;
@@ -25,9 +27,18 @@ public class InputProcessor {
     public List<Integer> readWinningNumbers() {
         return InputHandler.retryUntilValid(() -> {
             outputView.printWinningNumbersMessage();
-            return inputParser.parseWinningNumbers(inputView.readWinningNumbers());
+            List<Integer> numbers = inputParser.parseWinningNumbers(inputView.readWinningNumbers());
+            validateWinningNumbersCount(numbers);
+            return numbers;
         });
     }
+
+    private void validateWinningNumbersCount(List<Integer> numbers) {
+        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.message());
+        }
+    }
+
 
     public int readBonusNumber() {
         return InputHandler.retryUntilValid(() -> {

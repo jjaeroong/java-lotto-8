@@ -41,6 +41,9 @@ public enum LottoRank {
         return this != NONE;
     }
 
+    public PrizeMoney calculatePrize(int count) {
+        return prizeMoney.multiply(count);
+    }
     public PrizeMoney getPrizeMoney() {
         return prizeMoney;
     }

@@ -1,11 +1,11 @@
 package lotto.domain;
 
+import static lotto.common.LottoConstants.LOTTO_NUMBER_COUNT;
 import static lotto.common.LottoConstants.LOTTO_NUMBER_MAX;
 import static lotto.common.LottoConstants.LOTTO_NUMBER_MIN;
 
 import java.util.HashSet;
 import java.util.List;
-import lotto.common.LottoConstants;
 import lotto.error.ErrorMessage;
 import lotto.view.LottoPrinter;
 
@@ -24,7 +24,7 @@ public class Lotto {
     }
 
     private void validateSize(List<Integer> numbers) {
-        if (numbers.size() != LottoConstants.LOTTO_NUMBER_COUNT) {
+        if (numbers.size() != LOTTO_NUMBER_COUNT) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_LOTTO_SIZE.message());
         }
     }

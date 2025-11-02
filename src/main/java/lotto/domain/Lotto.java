@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import lotto.common.LottoConstants;
 import lotto.error.ErrorMessage;
+import lotto.view.LottoPrinter;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -59,4 +60,10 @@ public class Lotto {
         return bonusNumber.isIn(numbers);
     }
 
+    public void printSortedOn(LottoPrinter printer) {
+        List<Integer> sortedNumbers = numbers.stream()
+                .sorted()
+                .toList();
+        printer.print(sortedNumbers);
+    }
 }

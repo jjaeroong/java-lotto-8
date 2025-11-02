@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
+import lotto.view.StatisticPrinter;
 
 public enum LottoRank {
     FIRST(6, false, 2_000_000_000L),

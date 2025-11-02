@@ -11,7 +11,8 @@ public class MatchCount {
         return this.count == other.count;
     }
 
-    int getCountForDisplay() {
+    public int getCountForDisplay() {
         return count;
     }
+
 }

@@ -3,19 +3,18 @@ package lotto.view;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import lotto.common.LottoConstants;
 import lotto.domain.Money;
 import lotto.error.ErrorMessage;
 
 public class InputParser {
-    private static final String NUMBER_DELIMITER = ",";
-
     public Money parseMoney(String input) {
         int amount = parseInteger(input);
         return new Money(amount);
     }
 
     public List<Integer> parseWinningNumbers(String input) {
-        String[] tokens = input.split(NUMBER_DELIMITER);
+        String[] tokens = input.split(LottoConstants.NUMBER_DELIMITER);
         return Arrays.stream(tokens)
                 .map(String::trim)
                 .map(this::parseInteger)

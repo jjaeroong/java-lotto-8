@@ -59,11 +59,4 @@ public class LottoNumbers {
         return numbers.contains(number);
     }
 
-    public boolean hasDuplicateWith(int number) {
-        return numbers.contains(number);
-    }
-
-    List<Integer> getNumbersForMatching() {
-        return numbers;
-    }
 }

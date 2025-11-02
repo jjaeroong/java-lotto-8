@@ -13,5 +13,6 @@ public class LottoConstants {
 
     public static final PrizeMoney ZERO = new PrizeMoney(0L);
     private static final int PERCENTAGE_MULTIPLIER = 100;
-    public static final int ROUNDING_SCALE = 10;
+    private static final double DECIMAL_SCALE = 10.0;
+    private static final String FORMAT_PATTERN = "%.1f";
 }

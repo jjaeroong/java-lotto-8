@@ -23,6 +23,6 @@ public class ProfitRate {
 
     public String toFormattedString() {
         double rounded = Math.round(rate * ROUNDING_SCALE) / (double) ROUNDING_SCALE;
-        return String.format("%.1f", rounded);
+        return String.format("%,.1f", rounded);
     }
 }

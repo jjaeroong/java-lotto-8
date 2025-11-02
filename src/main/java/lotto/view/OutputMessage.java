@@ -3,7 +3,7 @@ package lotto.view;
 
 public enum OutputMessage {
     PURCHASE_COUNT("%d개를 구매했습니다."),
-    STATISTICS_HEADER("\n당첨 통계\n---"),
+    STATISTICS_HEADER("당첨 통계\n---"),
     PROFIT_RATE("총 수익률은 %s%%입니다."),
     MATCH_COUNT_FORMAT("%d개 일치 (%s원) - %d개"),
     MATCH_WITH_BONUS("5개 일치, 보너스 볼 일치 (%s원) - %d개");

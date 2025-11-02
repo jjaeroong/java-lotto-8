@@ -1,7 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
-import lotto.view.StatisticPrinter;
+import lotto.view.OutputMessage;
 
 public enum LottoRank {
     FIRST(6, false, 2_000_000_000L),
@@ -44,11 +44,17 @@ public enum LottoRank {
     public PrizeMoney calculatePrize(int count) {
         return prizeMoney.multiply(count);
     }
+
     public PrizeMoney getPrizeMoney() {
         return prizeMoney;
     }
 
-    public long getPrize() {
-        return prizeMoney.getAmountForCalculation();
+    public String getFormattedPrizeMoney() {
+        return prizeMoney.toFormattedString();
     }
+
+        public int getMatchCountForDisplay() {
+            return matchCount.getCountForDisplay();
+        }
+
 }

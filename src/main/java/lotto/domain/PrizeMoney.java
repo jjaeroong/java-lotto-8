@@ -24,21 +24,18 @@ public class PrizeMoney {
         return MONEY_FORMAT.format(amount);
     }
 
-    public ProfitRate calculateProfitRateAgainst(Money investment) {
-        return ProfitRate.from(this, investment);
-    }
-
     long getAmountForCalculation() {
         return amount;
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof PrizeMoney)) return false;
-        PrizeMoney that = (PrizeMoney) o;
-        return amount == that.amount;
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof PrizeMoney comparedPrizeMoney)) return false;
+        return this.amount == comparedPrizeMoney.amount;
     }
+
+
 
     @Override
     public int hashCode() {

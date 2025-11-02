@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import static lotto.common.LottoConstants.ZERO;
+
 import java.util.EnumMap;
 import java.util.Map;
 import lotto.view.StatisticPrinter;
@@ -26,8 +28,23 @@ public class LottoResult {
         }
     }
 
-    public int getCountByRank(LottoRank rank) {
+    public PrizeMoney calculateTotalPrize() {
+        return rankCounts.entrySet().stream()
+                .map(entry -> calculatePrizeForRank(entry.getKey(), entry.getValue()))
+                .reduce(ZERO, PrizeMoney::add);
+    }
+
+    private PrizeMoney calculatePrizeForRank(LottoRank rank, int winnerCount) {
+        return rank.calculatePrize(winnerCount);
+    }
+
+    private int getCount(LottoRank rank) {
         return rankCounts.getOrDefault(rank, 0);
     }
 
+    public void printProfitRateOn(StatisticPrinter printer, Money investment) {
+        PrizeMoney totalPrize = calculateTotalPrize();
+        ProfitRate profitRate = investment.calculateProfitRate(totalPrize);
+        printer.printProfitRate(profitRate);
+    }
 }

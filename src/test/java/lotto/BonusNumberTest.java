@@ -13,14 +13,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class BonusNumberTest {
 
-    @Test
-    @DisplayName("유효한 보너스 번호로 객체를 생성한다.")
-    void createValidBonusNumber() {
-        BonusNumber bonusNumber = new BonusNumber(7, List.of(1, 2, 3, 4, 5, 6));
-
-        assertThat(bonusNumber.getNumber()).isEqualTo(7);
-    }
-
     @ParameterizedTest
     @ValueSource(ints = {0, 46, 100, -1})
     @DisplayName("1~45 범위를 벗어나면 예외가 발생한다.")

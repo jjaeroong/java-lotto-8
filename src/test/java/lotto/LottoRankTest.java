@@ -7,6 +7,7 @@ import lotto.domain.PrizeMoney;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+
 class LottoRankTest {
 
     @Test
@@ -24,7 +25,7 @@ class LottoRankTest {
         LottoRank rank = LottoRank.of(5, true);
 
         assertThat(rank).isEqualTo(LottoRank.SECOND);
-        assertThat(rank.getPrizeMoney()).isEqualTo(30_000_000);
+        assertThat(rank.getPrizeMoney()).isEqualTo(new PrizeMoney(30_000_000L));
     }
 
     @Test
@@ -33,7 +34,7 @@ class LottoRankTest {
         LottoRank rank = LottoRank.of(5, false);
 
         assertThat(rank).isEqualTo(LottoRank.THIRD);
-        assertThat(rank.getPrize()).isEqualTo(1_500_000);
+        assertThat(rank.getPrizeMoney()).isEqualTo(new PrizeMoney(1_500_000L));
     }
 
     @Test
@@ -42,7 +43,7 @@ class LottoRankTest {
         LottoRank rank = LottoRank.of(4, false);
 
         assertThat(rank).isEqualTo(LottoRank.FOURTH);
-        assertThat(rank.getPrize()).isEqualTo(50_000);
+        assertThat(rank.getPrizeMoney()).isEqualTo(new PrizeMoney(50_000L));
     }
 
     @Test
@@ -51,7 +52,7 @@ class LottoRankTest {
         LottoRank rank = LottoRank.of(3, false);
 
         assertThat(rank).isEqualTo(LottoRank.FIFTH);
-        assertThat(rank.getPrize()).isEqualTo(5_000);
+        assertThat(rank.getPrizeMoney()).isEqualTo(new PrizeMoney(5_000L));
     }
 
     @Test
@@ -60,7 +61,7 @@ class LottoRankTest {
         LottoRank rank = LottoRank.of(2, false);
 
         assertThat(rank).isEqualTo(LottoRank.NONE);
-        assertThat(rank.getPrize()).isEqualTo(0);
+        assertThat(rank.getPrizeMoney()).isEqualTo(new PrizeMoney(0L));
     }
 
     @Test
@@ -69,5 +70,12 @@ class LottoRankTest {
         assertThat(LottoRank.FIRST.isWinning()).isTrue();
         assertThat(LottoRank.FIFTH.isWinning()).isTrue();
         assertThat(LottoRank.NONE.isWinning()).isFalse();
+    }
+
+    @Test
+    @DisplayName("등수별로 상금을 곱한 값을 계산한다.")
+    void calculatePrize() {
+        PrizeMoney total = LottoRank.FOURTH.calculatePrize(3);
+        assertThat(total).isEqualTo(new PrizeMoney(150_000L));
     }
 }

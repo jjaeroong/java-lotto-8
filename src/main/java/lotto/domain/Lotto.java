@@ -48,4 +48,15 @@ public class Lotto {
         }
     }
 
+    public MatchCount countMatches(LottoNumbers winningNumbers) {
+        int count = (int) numbers.stream()
+                .filter(winningNumbers::hasNumber)
+                .count();
+        return new MatchCount(count);
+    }
+
+    public boolean matches(BonusNumber bonusNumber) {
+        return bonusNumber.isIn(numbers);
+    }
+
 }

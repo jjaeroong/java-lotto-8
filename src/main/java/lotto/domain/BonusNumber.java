@@ -6,7 +6,6 @@ import static lotto.common.LottoConstants.LOTTO_NUMBER_MIN;
 
 import java.util.List;
 import lotto.error.ErrorMessage;
-
 public class BonusNumber {
     private final int number;
 
@@ -27,8 +26,7 @@ public class BonusNumber {
     }
 
     private boolean isOutOfRange(int number) {
-        return number < LOTTO_NUMBER_MIN
-                || number > LOTTO_NUMBER_MAX;
+        return number < LOTTO_NUMBER_MIN || number > LOTTO_NUMBER_MAX;
     }
 
     private void validateDuplication(int number, List<Integer> winningNumbers) {
@@ -40,10 +38,4 @@ public class BonusNumber {
     public boolean isIn(List<Integer> lottoNumbers) {
         return lottoNumbers.contains(number);
     }
-
-    public int getNumber() {
-        return number;
-    }
-
-
 }

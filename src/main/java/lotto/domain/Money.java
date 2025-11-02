@@ -37,4 +37,7 @@ public class Money {
         return amount;
     }
 
+    public ProfitRate calculateProfitRate(PrizeMoney totalPrize) {
+        return ProfitRate.from(totalPrize, this);
+    }
 }

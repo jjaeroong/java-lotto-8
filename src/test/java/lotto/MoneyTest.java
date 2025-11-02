@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-public class MoneyTest {
+class MoneyTest {
 
     @Test
     @DisplayName("유효한 금액으로 Money 객체를 생성한다.")
